@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Theme tokens. Colors are stored as space-separated RGB channels so Tailwind's
+ * `<alpha-value>` opacity modifiers keep working (e.g. bg-surface/60).
+ */
+@layer base {
+  :root,
+  .dark {
+    --bg: 5 8 22; /* #050816 */
+    --bg-secondary: 11 17 32; /* #0B1120 */
+    --surface: 17 24 39; /* #111827 */
+    --surface-elevated: 22 30 48;
+    --border: 39 48 68;
+    --border-strong: 56 68 92;
+    --text: 244 246 252;
+    --text-muted: 165 176 197;
+    --text-subtle: 118 128 149;
+    --accent: 59 110 246; /* royal / electric blue */
+    --accent-soft: 96 145 255;
+    --cyan: 56 200 232; /* cyan glow */
+  }
+
+  .light {
+    --bg: 248 250 253;
+    --bg-secondary: 240 244 250;
+    --surface: 255 255 255;
+    --surface-elevated: 255 255 255;
+    --border: 224 230 240;
+    --border-strong: 202 211 227;
+    --text: 15 23 42;
+    --text-muted: 71 85 105;
+    --text-subtle: 120 133 153;
+    --accent: 37 84 214;
+    --accent-soft: 45 100 240;
+    --cyan: 14 165 200;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-bg font-sans text-content antialiased;
+    background-image: radial-gradient(
+        60rem 60rem at 50% -10%,
+        rgb(var(--accent) / 0.08),
+        transparent 60%
+      ),
+      radial-gradient(40rem 40rem at 100% 10%, rgb(var(--cyan) / 0.05), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  /* Respect reduced-motion preference across all animation utilities. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.35);
+    color: rgb(var(--text));
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--bg-secondary));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--border-strong));
+    border-radius: 9999px;
+    border: 2px solid rgb(var(--bg-secondary));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--accent) / 0.7);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-accent-gradient bg-clip-text text-transparent;
+  }
+
+  .container-px {
+    @apply mx-auto w-full max-w-container px-5 sm:px-8 lg:px-10;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-border bg-surface/70 backdrop-blur-sm;
+  }
+
+  /* Thin accent-lined divider used between major sections. */
+  .hairline {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-border-strong to-transparent;
+  }
+}
+
+@layer utilities {
+  .glow-ring {
+    box-shadow: 0 0 0 1px rgb(var(--accent) / 0.35), 0 12px 48px -16px rgb(var(--accent) / 0.45);
+  }
+
+  .bg-dotgrid {
+    background-image: radial-gradient(rgb(var(--border-strong) / 0.6) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .mask-fade-y {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+  }
+
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+}
